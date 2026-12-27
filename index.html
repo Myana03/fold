@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#1c192e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="FOLD" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c192e'/%3E%3Cpolygon points='32,52 10,24 27,20' fill='%23ff6b6b'/%3E%3Cpolygon points='32,52 54,24 37,20' fill='%23ff4757'/%3E%3Cpolygon points='32,52 25,18 32,12' fill='%23fff7f0'/%3E%3C/svg%3E" />
+<title>FOLD — Origami Rush</title>
+<meta name="description" content="Hold to fold, let go to glide. A one-finger paper kite game you can play in your browser." />
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@700&display=swap" />
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<div id="app">
+<canvas id="gameCanvas" aria-label="FOLD game canvas"></canvas>
+<div id="hud" class="hud hidden">
+<div class="hud-top">
+<div class="timer-stack">
+<div id="timerRing" class="timer-ring" aria-label="Time remaining">
+<svg viewBox="0 0 50 50">
+<circle cx="25" cy="25" r="20.5" fill="none" stroke="rgba(28,25,46,0.12)" stroke-width="4.2" />
+<circle id="timerArc" cx="25" cy="25" r="20.5" fill="none" stroke="#ff5d5d" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="128.81" stroke-dashoffset="0" />
+</svg>
+<span id="timerText" class="timer-text">45</span>
+</div>
+<span id="hudDiffBadge" class="hud-diff-badge" data-diff="medium">MED</span>
+</div>
+<div class="score-center">
+<div id="scoreText" class="score-value">0</div>
+<div id="comboPill" class="combo-pill">×1</div>
+</div>
+<div class="hud-actions">
+<button id="hudMuteBtn" class="icon-btn" type="button" aria-label="Toggle sound"></button>
+<button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game">
+<svg viewBox="0 0 24 24"><line x1="8" y1="5" x2="8" y2="19" /><line x1="16" y1="5" x2="16" y2="19" /></svg>
+</button>
+</div>
+</div>
+</div>
+<section id="startScreen" class="overlay visible" aria-label="Start screen">
+<div class="start-layout">
+<div class="start-topbar">
+<div class="best-chip">
+<span style="color:#f59e0b" aria-hidden="true">★</span>
+<span>BEST <span id="startDiffLabel">MED</span> <span id="startBest">0</span></span>
+</div>
+<div class="top-icon-row">
+<button id="startStatsBtn" class="icon-btn" type="button" aria-label="Stats">
+<svg viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="14" /><line x1="12" y1="20" x2="12" y2="8" /><line x1="18" y1="20" x2="18" y2="4" /></svg>
+</button>
+<button id="startSkinsBtn" class="icon-btn" type="button" aria-label="Skins">
+<svg viewBox="0 0 24 24"><path d="M12 3l8 6-8 12L4 9l8-6z" /><path d="M12 3v18" /></svg>
+</button>
+<button id="startMotionBtn" class="icon-btn hidden" type="button" aria-label="Toggle reduced motion"></button>
+<button id="startMuteBtn" class="icon-btn" type="button" aria-label="Toggle sound"></button>
+</div>
+</div>
+<div class="title-block">
+<h1 class="logo-title">FOLD</h1>
+<div class="logo-tag">Hold to fold, let go to glide.<br />Fold at the last moment for a Perfect.</div>
+</div>
+<div class="start-bottom">
+<div class="diff-tabs mode-tabs" role="group" aria-label="Select mode">
+<button class="mode-btn" data-mode="rush" type="button">45 seconds</button>
+<button class="mode-btn" data-mode="endless" type="button">Endless</button>
+</div>
+<div class="diff-tabs" role="group" aria-label="Select difficulty">
+<button class="diff-btn" data-diff="easy" type="button">Easy</button>
+<button class="diff-btn active" data-diff="medium" type="button">Medium</button>
+<button class="diff-btn" data-diff="hard" type="button">Hard</button>
+</div>
+<div id="diffMeta" class="diff-meta">1 shield · 1.5× score</div>
+<button id="playBtn" class="btn-primary" type="button">Play</button>
+<div class="desktop-hint">On a keyboard: Space folds, P pauses, M mutes</div>
+</div>
+</div>
+</section>
+<section id="pauseScreen" class="overlay backdrop" aria-label="Pause screen">
+<div class="card">
+<h2 class="card-title">Paused</h2>
+<div class="toggle-list">
+<button id="pauseSoundToggle" class="toggle-row" type="button" aria-pressed="true">
+<span>Sound Effects</span>
+<span class="switch-pill"></span>
+</button>
+<button id="pauseMusicToggle" class="toggle-row" type="button" aria-pressed="true">
+<span>Music</span>
+<span class="switch-pill"></span>
+</button>
+<button id="pauseHapticsToggle" class="toggle-row" type="button" aria-pressed="true">
+<span>Haptics</span>
+<span class="switch-pill"></span>
+</button>
+<button id="pauseMotionToggle" class="toggle-row" type="button" aria-pressed="false">
+<span>Reduced Motion</span>
+<span class="switch-pill"></span>
+</button>
+</div>
+<button id="resumeBtn" class="btn-primary" style="width:100%" type="button">Resume</button>
+<div class="btn-row">
+<button id="pauseRestartBtn" class="btn-secondary" type="button">Restart</button>
+<button id="pauseSkinsBtn" class="btn-secondary" type="button">Skins</button>
+</div>
+<button id="pauseHomeBtn" class="btn-ghost" type="button">Main Menu</button>
+</div>
+</section>
+<section id="overScreen" class="overlay backdrop" aria-label="Results screen">
+<div class="card">
+<h2 id="overTitle" class="card-title">Shattered</h2>
+<div id="overReason" class="reason-pill hidden"></div>
+<div class="medal-row">
+<span id="newBestBadge" class="badge-new hidden">New Best!</span>
+<span id="medalBadge" class="badge-medal hidden"></span>
+</div>
+<div id="overScore" class="result-hero">0</div>
+<div class="stat-grid four">
+<div class="stat-box"><span id="overBest" class="stat-num">0</span><span class="stat-label">Best</span></div>
+<div class="stat-box"><span id="overCombo" class="stat-num">×1</span><span class="stat-label">Combo</span></div>
+<div class="stat-box"><span id="overPerfect" class="stat-num">0</span><span class="stat-label">Perfect</span></div>
+<div class="stat-box"><span id="overGates" class="stat-num">0</span><span class="stat-label">Gates</span></div>
+</div>
+<div id="goalLine" class="goal-line"></div>
+<div id="unlockToast" class="unlock-toast hidden"></div>
+<button id="retryBtn" class="btn-primary" style="width:100%" type="button">Play Again</button>
+<button id="shareBtn" class="btn-share" type="button">Share Score</button>
+<div class="btn-row">
+<button id="overSkinsBtn" class="btn-secondary" type="button">Skins</button>
+<button id="homeBtn" class="btn-secondary" type="button">Menu</button>
+</div>
+</div>
+</section>
+<section id="skinsScreen" class="overlay backdrop" aria-label="Kite skins">
+<div class="card">
+<h2 class="card-title">Kite Skins</h2>
+<div id="skinGrid" class="skin-grid"></div>
+<button id="closeSkinsBtn" class="btn-secondary" type="button">Done</button>
+</div>
+</section>
+<section id="statsScreen" class="overlay backdrop" aria-label="Player stats">
+<div class="card">
+<h2 class="card-title">Your Stats</h2>
+<div class="stat-grid">
+<div class="stat-box"><span id="statEasyBest" class="stat-num">0</span><span class="stat-label">Easy Rush</span></div>
+<div class="stat-box"><span id="statMedBest" class="stat-num">0</span><span class="stat-label">Med Rush</span></div>
+<div class="stat-box"><span id="statHardBest" class="stat-num">0</span><span class="stat-label">Hard Rush</span></div>
+</div>
+<div class="stat-grid">
+<div class="stat-box"><span id="statEasyEnd" class="stat-num">0</span><span class="stat-label">Easy Endless</span></div>
+<div class="stat-box"><span id="statMedEnd" class="stat-num">0</span><span class="stat-label">Med Endless</span></div>
+<div class="stat-box"><span id="statHardEnd" class="stat-num">0</span><span class="stat-label">Hard Endless</span></div>
+</div>
+<div class="stat-grid">
+<div class="stat-box"><span id="statGames" class="stat-num">0</span><span class="stat-label">Runs</span></div>
+<div class="stat-box"><span id="statGates" class="stat-num">0</span><span class="stat-label">Gates</span></div>
+<div class="stat-box"><span id="statFinishes" class="stat-num">0</span><span class="stat-label">Finishes</span></div>
+</div>
+<button id="closeStatsBtn" class="btn-secondary" type="button">Done</button>
+<button id="resetDataBtn" class="btn-ghost danger" type="button">Reset Saved Data</button>
+</div>
+</section>
+</div>
+<script id="canvas-type">
+// Canvas lettering uses the same display face as the page.
+const fontProp = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+Object.defineProperty(CanvasRenderingContext2D.prototype, "font", { ...fontProp, set(v) { fontProp.set.call(this, v.replace(/^900 (\d+px) .*/, '400 $1 "Dela Gothic One","Arial Black",sans-serif')); } });
+document.fonts?.load('400 20px "Dela Gothic One"').catch(() => {});
+</script>
+<script src="game.js"></script>
+</body>
+</html>
