@@ -1,0 +1,54 @@
+/* Paper look: cut corners, folded flaps, flat ink, one display face. */
+:root{--ink:#231a2e;--ink-soft:#5d4a5c;--accent:#e8432e;--accent-dark:#b52c1b;--gold:#f5a800;--sheet:#fff4ea;--flap:#f3cdb4;--card-bg:var(--sheet);--font:"Zen Maru Gothic","Hiragino Maru Gothic ProN",ui-rounded,system-ui,sans-serif;--show:"Dela Gothic One","Arial Black",sans-serif;--cut:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%);--c:14px}
+button{font-family:var(--font)}
+.btn-primary,.btn-secondary,.btn-share,.icon-btn,.card,.best-chip,.combo-pill,.skin-item{clip-path:var(--cut);border-radius:0;box-shadow:none;border:0;position:relative}
+.btn-primary::after,.btn-secondary::after,.icon-btn::after,.card::after,.best-chip::after{content:"";position:absolute;top:0;right:0;width:var(--c);height:var(--c);background:linear-gradient(45deg,var(--flap) 50%,transparent 50%)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+.logo-title,.card-title,.score-value,.result-hero,.stat-num,.timer-text{font-family:var(--show);font-weight:400;letter-spacing:0}
+.btn-primary{--c:20px;--flap:#ffb39f;background:var(--accent);font-family:var(--show);font-weight:400;font-size:24px;letter-spacing:0;text-transform:none;height:66px;transition:transform .08s,background-color .08s}
+.btn-primary:hover{transform:none;background:#d93a26}
+.btn-primary:active{transform:translateY(3px);background:var(--accent-dark);box-shadow:none}
+.btn-secondary,.btn-share{--c:14px;background:#f8dfcd;font-size:16px;font-weight:700;letter-spacing:0;text-transform:none}
+.btn-share{height:46px;background:none;text-decoration:underline;text-underline-offset:4px}
+.btn-ghost{font-size:15px;font-weight:700;letter-spacing:0;text-transform:none}
+.icon-btn{--c:11px;background:var(--sheet)}
+.best-chip{--c:11px;background:var(--sheet);padding:0 20px 0 13px;height:44px;font-size:15px;font-weight:700;letter-spacing:0}
+.title-block{margin-top:12vh;width:100%;text-align:left}
+.logo-title{font-size:clamp(80px,25.5vw,118px);line-height:.95;margin-left:-4px;text-shadow:none;color:#fff8f1;background:linear-gradient(112deg,#fff8f1 0 47%,#ffd8bf 47% 71%,#fff8f1 71%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(5px 6px 0 rgba(35,26,46,.3))}
+.logo-tag{display:block;margin-top:14px;padding:0;background:none;color:var(--ink);font-size:18px;line-height:1.35;font-weight:700;letter-spacing:0;text-transform:none}
+.start-bottom{gap:10px;align-items:stretch}
+.start-bottom .btn-primary,.diff-tabs{width:100%}
+.diff-tabs{border-radius:0;padding:0;gap:0;background:rgba(35,26,46,.16);backdrop-filter:none;-webkit-backdrop-filter:none}
+.diff-btn,.mode-btn{height:46px;border-radius:0;color:var(--ink);font-size:16px;font-weight:700;letter-spacing:0;text-transform:none}
+.diff-btn.active,.mode-btn.active{--c:11px;background:var(--sheet);box-shadow:none;clip-path:var(--cut)}
+.diff-btn[data-diff].active{color:var(--ink)}
+.diff-meta{margin:0;text-align:left;color:var(--ink);font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;text-shadow:none}
+.desktop-hint{color:var(--ink);font-size:14px;letter-spacing:0}
+.overlay.backdrop{background:rgba(35,26,46,.62);backdrop-filter:none;-webkit-backdrop-filter:none}
+.card{--c:38px;padding:28px 24px 24px;align-items:stretch;gap:16px}
+.card-title{font-size:30px;line-height:1.1;text-align:left;padding-right:34px}
+.card-title.win{color:#0b7a6d}
+.reason-pill,.goal-line{margin:-6px 0 0;padding:0;background:none;color:var(--ink-soft);font-size:16px;line-height:1.4;font-weight:700;text-align:left}
+.medal-row{flex-wrap:wrap}
+.badge-new,.badge-medal{border-radius:0;padding:4px 10px;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
+.medal-bronze{background:#9c5524}.medal-silver{background:#59646f}.medal-gold{background:var(--gold)}.medal-diamond{background:#126e86}
+.result-hero{font-size:clamp(38px,12.4vw,52px)}
+.stat-grid,.stat-grid.four{gap:0;border-top:2px solid var(--ink)}
+.stat-box{background:none;border-radius:0;align-items:flex-start;padding:10px 4px 4px 0;gap:0}
+.stat-num,.four .stat-num{font-size:19px}
+.stat-label,.four .stat-label{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;text-align:left;opacity:1}
+.unlock-toast{border-radius:0;border:0;background:var(--gold);font-size:15px;font-weight:700;text-align:left}
+.toggle-list{gap:0}.toggle-row{border-radius:0;background:none;padding:12px 0;font-size:17px;font-weight:700;border-bottom:1px solid #ecc9b2}
+.skin-grid{gap:4px}.skin-item{--c:11px;background:#f8dfcd;padding:8px 14px 8px 8px}
+.skin-item.selected{background:var(--ink);color:var(--sheet);box-shadow:none}
+.skin-item.selected .skin-desc{color:var(--flap)}
+.skin-item.locked{opacity:1;background:none}.skin-item.locked .skin-preview{opacity:.45}
+.skin-preview{border-radius:0;background:var(--sheet)}
+.skin-name{font-size:16px;font-weight:700}.skin-desc{font-size:14px;opacity:1}
+.skin-progress{border-radius:0}.skin-progress>span{border-radius:0;background:var(--accent)}
+.skin-badge,.skin-item.selected .skin-badge{background:none;padding:0;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
+.timer-ring{background:var(--sheet);box-shadow:none}
+.score-value{text-shadow:3px 4px 0 rgba(35,26,46,.45)}
+.combo-pill{--c:9px;padding:3px 16px 4px 10px;font-size:16px;font-weight:700;letter-spacing:0}
+.combo-pill.hot{background:var(--accent)}.combo-pill.fever{background:var(--gold);box-shadow:none}
+.hud-diff-badge,.hud-diff-badge[data-diff]{padding:0;background:none;color:var(--ink);font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;text-shadow:0 0 5px var(--sheet),0 0 5px var(--sheet)}
